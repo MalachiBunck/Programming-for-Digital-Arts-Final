@@ -3,7 +3,7 @@ import sys
 import pygame
 
 s_width = 640
-s_hight = 480
+s_height = 480
 
 score = 0
 drills = 0
@@ -21,7 +21,7 @@ scroll_y = 0
 
 class Asteroid():
     def __init__(self, pos=(0, 0)):
-        self.image = pygame.image.load("graphics\Asteroid.png")
+        self.image = pygame.image.load("graphics/Asteroid.png")
         self.pos = pygame.Vector2(pos)
 
     def draw(self, screen):
@@ -39,7 +39,7 @@ class Asteroid():
 
 class Drill():
     def __init__(self, pos=(0, 0)):
-        self.image = pygame.image.load("graphics\drill.png")
+        self.image = pygame.image.load("graphics/drill.png")
         self.pos = pygame.Vector2(pos)
 
     def draw(self, screen):
@@ -57,8 +57,6 @@ class Drill():
                 score -= drill_cost
                 drill_cost *= 2
                 drills += 1
-            else:
-                return
 
 class Click_Upgrade():
     def __init__(self, pos=(0, 0)):
@@ -81,8 +79,6 @@ class Click_Upgrade():
                 score -= click_cost
                 click_cost += 30
                 click_amount += 1
-            else:
-                return
 
 class Drill_Upgrade():
     def __init__(self, pos=(0, 0)):
@@ -104,8 +100,6 @@ class Drill_Upgrade():
                 score -= du_cost
                 drill_upgrade += 1
                 du_cost *= 2
-            else:
-                return
 
 class Bomb():
     def __init__(self, pos=(0, 0)):
@@ -129,8 +123,7 @@ class Bomb():
                 b_cost *= 2
                 prestige *= 5
                 game = False
-            else:
-                return
+
 
 def save():
     global scroll_y
@@ -156,19 +149,18 @@ def save():
         file.write(f"prestige: {prestige}\n")
         file.write(f"b_cost: {b_cost}\n")
 
-
 def main():
     pygame.init()
     pygame.display.set_caption("Asteroid Clicker")
     icon = pygame.image.load("graphics\Icon.png")
     pygame.display.set_icon(icon)
 
-    screen = pygame.display.set_mode((s_width, s_hight))
+    screen = pygame.display.set_mode((s_width, s_height))
     content = pygame.Surface((s_width, content_height))
 
     bg_tile = pygame.image.load("graphics\starBackground.png").convert()
     bg_shop = pygame.image.load("graphics\shop_bg.png")
-    asteroid = Asteroid(pos=((s_width//2) - 80, (s_hight//2) - 80))
+    asteroid = Asteroid(pos=((s_width//2) - 80, (s_height//2) - 80))
     drill = Drill(pos=((s_width//4) - 80, (content_height - 200) - 80))
     upgrade = Click_Upgrade(pos=((s_width - 160) - 80, (content_height - 200) - 80))
     d_upgrade = Drill_Upgrade(pos=((s_width//4) - 80, (content_height - 50) - 80))
@@ -271,7 +263,7 @@ def main():
                 running = False
             if event.type == pygame.MOUSEWHEEL:
                 scroll_y -= event.y * 30
-            if game == False:
+            if not game:
                 with open("save.txt", "w") as file:
                     file.write(f"prestige: {prestige}\n")
                     file.write(f"b_cost: {b_cost}\n")
@@ -285,11 +277,11 @@ def main():
             drill_text_cost = font_small.render("Cost: "+ str(drill_cost) +" asteroids", True, (255, 255, 255), None)
             bomb_text_cost = font_small.render("Cost: "+ str(b_cost) +" asteroids", True, (255, 255, 255), None, 200)
 
-        scroll_y = max(0, min(scroll_y, content_height - s_hight))
+        scroll_y = max(0, min(scroll_y, content_height - s_height))
 
         current_time = pygame.time.get_ticks()
 
-        if drills >= 1:
+        if drills > 0:
             if current_time - last_click_time >= 1000:
                 score += (drills * drill_upgrade) * prestige
                 last_click_time = current_time
@@ -328,7 +320,7 @@ def main():
         upgrade.draw(content)
         d_upgrade.draw(content)
         bomb.draw(content)
-        screen.blit(content, (0, 0), (0, scroll_y, s_width, s_hight))
+        screen.blit(content, (0, 0), (0, scroll_y, s_width, s_height))
         pygame.display.flip()
 
 if __name__ == "__main__":
