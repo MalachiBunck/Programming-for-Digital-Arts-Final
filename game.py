@@ -160,6 +160,7 @@ def main():
 
     bg_tile = pygame.image.load("graphics\starBackground.png").convert()
     bg_shop = pygame.image.load("graphics\shop_bg.png")
+    bg_ui = pygame.image.load("graphics/UI.png")
     asteroid = Asteroid(pos=((s_width//2) - 80, (s_height//2) - 80))
     drill = Drill(pos=((s_width//4) - 80, (content_height - 200) - 80))
     upgrade = Click_Upgrade(pos=((s_width - 160) - 80, (content_height - 200) - 80))
@@ -181,6 +182,7 @@ def main():
 
     font = pygame.font.SysFont("Arial", 25, True)
     font_small = pygame.font.SysFont("Arial", 20, True)
+    font_mini = pygame.font.SysFont("Arial", 15, True)
     text_display = font.render("Click the asteroid to mine", True, (255, 255, 255), None, 200)
     drill_text_cost = font_small.render("Cost: 20 asteroids", True, (255, 255, 255), None)
     drill_title = font_small.render("Auto Miner", True, (255, 255, 255), None)
@@ -270,8 +272,8 @@ def main():
                 pygame.quit()
                 sys.exit()
 
-            drill_text = font_small.render("Auto mining: " + str((drills * drill_upgrade) * prestige) + "\s", True, (255, 255, 255), None, 200)
-            upgrade_text = font_small.render("Asteroids per Click: " + str(click_amount * prestige), True, (255, 255, 255), None, 200)
+            drill_text = font_mini.render("Auto mining: " + str((drills * drill_upgrade) * prestige) + "\s", True, (255, 255, 255), None, 80)
+            upgrade_text = font_mini.render("Asteroids per Click: " + str(click_amount * prestige), True, (255, 255, 255), None, 80)
             du_text_cost = font_small.render("Cost: " + str(du_cost) + " asteroids", True, (255, 255, 255), None)
             upgrade_cost = font_small.render("Cost: "+ str(click_cost) +" asteroids", True, (255, 255, 255), None)
             drill_text_cost = font_small.render("Cost: "+ str(drill_cost) +" asteroids", True, (255, 255, 255), None)
@@ -301,14 +303,15 @@ def main():
             for y in range(0, content_height, bg_tile.get_height()):
                 content.blit(bg_tile, (x, y))
 
-        text_display = font.render("Asteroids mined: " + str(score), True, (255, 255, 255), None, 200)
+        text_display = font.render("Asteroids mined: " + str(score), True, (255, 255, 255), None, 190)
 
+        content.blit(bg_ui)
         content.blit(bg_shop, (0, 440))
-        content.blit(text_display, (225, 120))
-        content.blit(drill_text, (255, 330))
+        content.blit(text_display, (225, 20))
+        content.blit(drill_text, (65, 30))
         content.blit(drill_text_cost, (80, 600))
         content.blit(drill_title, (100, 500))
-        content.blit(upgrade_text, (237, 355))
+        content.blit(upgrade_text, (500, 30))
         content.blit(upgrade_cost, (420, 600))
         content.blit(upgrade_title, (450, 500))
         content.blit(du_text_cost, (80, 750))
